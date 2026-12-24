@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal CBT - Larutan Elektrolit & Non-Elektrolit</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #6366f1 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 440px;
+            padding: 36px 32px;
+            border-radius: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dashboard {
+            max-width: 980px;
+            display: none;
+        }
+        .logo-circle {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            margin: 0 auto 16px;
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+        }
+        h2 {
+            text-align: center;
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 26px;
+        }
+        .role-tabs {
+            display: flex;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            gap: 5px;
+        }
+        .role-btn {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            background: transparent;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #64748b;
+            transition: all 0.25s ease;
+        }
+        .role-btn.active {
+            background: #ffffff;
+            color: #2563eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        input[type="text"],
+        input[type="password"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #1e293b;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+        }
+        .btn-secondary {
+            padding: 11px 20px;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+        .btn-secondary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .btn-success {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(16, 185, 129, 0.25);
+            transition: transform 0.15s;
+        }
+        .btn-success:hover {
+            transform: translateY(-1px);
+        }
+        .btn-danger {
+            padding: 8px 14px;
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-danger:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1d4ed8;
+            margin-top: 4px;
+        }
+        .error-msg {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            font-size: 13px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 16px;
+            display: none;
+        }
+        /* Petunjuk Card Styles */
+        .instruction-card {
+            background: #f8fafc;
+            border: 1.5px solid #dbeafe;
+            border-radius: 16px;
+            padding: 26px;
+            animation: fadeIn 0.35s ease;
+        }
+        .instruction-card h3 {
+            color: #1e3a8a;
+            font-size: 19px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+        }
+        .info-pill {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+        .info-pill strong {
+            display: block;
+            font-size: 18px;
+            color: #2563eb;
+            margin-bottom: 2px;
+        }
+        .info-pill span {
+            font-size: 12px;
+            color: #64748b;
+        }
+        .instruction-list {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px 22px 18px 36px;
+            margin-bottom: 22px;
+            color: #334155;
+            font-size: 14.5px;
+            line-height: 1.75;
+        }
+        .instruction-list li {
+            margin-bottom: 6px;
+        }
+        .hint-banner {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            color: #1e40af;
+            font-size: 13px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        /* Admin Styles */
+        .soal-item {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+        .soal-item p {
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .admin-opsi-list {
+            font-size: 13px;
+            color: #475569;
+            margin: 6px 0 10px 16px;
+            line-height: 1.6;
+        }
+        /* Estetik CBT Exam Layout */
+        .progress-wrapper {
+            margin-bottom: 18px;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #10b981);
+            border-radius: 99px;
+            transition: width 0.35s ease;
+        }
+        .exam-grid {
+            display: grid;
+            grid-template-columns: 1fr 240px;
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 740px) {
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .question-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+        .q-number-badge {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 99px;
+            margin-bottom: 14px;
+        }
+        .q-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            white-space: pre-line;
+        }
+        .opsi-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 9px;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14.5px;
+            color: #334155;
+            line-height: 1.45;
+        }
+        .opsi-card:hover {
+            border-color: #93c5fd;
+            background: #f0f9ff;
+        }
+        .opsi-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.12);
+        }
+        .opsi-huruf {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+        .opsi-card.selected .opsi-huruf {
+            background: #2563eb;
+            color: #fff;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            gap: 10px;
+        }
+        .sidebar-nav {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .sidebar-nav h4 {
+            font-size: 13px;
+            color: #334155;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .nomor-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        .num-btn {
+            height: 36px;
+            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .num-btn:hover {
+            border-color: #2563eb;
+        }
+        .num-btn.answered {
+            background: #10b981;
+            border-color: #059669;
+            color: #fff;
+        }
+        .num-btn.active {
+            background: #2563eb;
+            border-color: #1d4ed8;
+            color: #fff;
+            transform: scale(1.06);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+        }
+        .legend {
+            margin-top: 14px;
+            font-size: 11px;
+            color: #64748b;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .skor-box {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border: 2px solid #10b981;
+            color: #065f46;
+            padding: 36px 24px;
+            border-radius: 18px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .nilai-circle {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            font-weight: 800;
+            margin: 18px auto;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN -->
+    <div class="card" id="loginCard">
+        <div class="logo-circle">🎓</div>
+        <h2>Portal CBT</h2>
+        <p class="subtitle">Ujian Kimia: Larutan Elektrolit & Non-Elektrolit</p>
+
+        <div class="role-tabs">
+            <button type="button" class="role-btn active" id="tabAdmin" onclick="pilihRole('admin')">👨‍💼 Admin</button>
+            <button type="button" class="role-btn" id="tabSiswa" onclick="pilihRole('siswa')">👨‍🎓 Siswa</button>
+        </div>
+
+        <div class="error-msg" id="errorMsg">Username atau password admin salah!</div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="username" id="labelUser">Username Admin</label>
+                <input type="text" id="username" placeholder="Masukkan username admin" required>
+            </div>
+            <div class="form-group" id="groupPassword">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+            <button type="submit" class="btn-primary">Masuk ke Sistem</button>
+        </form>
+
+        <div class="footer-text">Sistem Ujian Online</div>
+    </div>
+
+    <!-- DASHBOARD ADMIN -->
+    <div class="card dashboard" id="adminDashboard">
+        <div class="header-bar">
+            <div>
+                <h2 style="text-align:left; margin:0; font-size:20px;">Panel Admin CBT</h2>
+                <span class="badge">Administrator</span>
+            </div>
+            <button class="btn-danger" onclick="logout()">Keluar</button>
+        </div>
+
+        <h3 style="margin-bottom:14px; font-size:16px; color:#0f172a;">➕ Input Soal Baru (Pilihan A–E)</h3>
+        <form onsubmit="tambahSoal(event)">
+            <div class="form-group">
+                <label>Pertanyaan</label>
+                <textarea id="pertanyaan" rows="3" placeholder="Tuliskan pertanyaan di sini..." required></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Opsi A</label>
+                    <input type="text" id="opsiA" placeholder="Pilihan jawaban A" required>
+                </div>
+                <div class="form-group">
+                    <label>Opsi B</label>
+                    <input type="text" id="opsiB" placeholder="Pilihan jawaban B" required>
+                </div>
+                <div class="form-group">
+                    <label>Opsi C</label>
+                    <input type="text" id="opsiC" placeholder="Pilihan jawaban C" required>
+                </div>
+                <div class="form-group">
+                    <label>Opsi D</label>
+                    <input type="text" id="opsiD" placeholder="Pilihan jawaban D" required>
+                </div>
+                <div class="form-group">
+                    <label>Opsi E</label>
+                    <input type="text" id="opsiE" placeholder="Pilihan jawaban E" required>
+                </div>
+                <div class="form-group">
+                    <label>Kunci Jawaban</label>
+                    <select id="kunci">
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary">Simpan Soal</button>
+        </form>
+
+        <h3 style="margin:28px 0 12px; font-size:16px; color:#0f172a;">📚 Daftar Bank Soal (<span id="adminTotalSoal">0</span>)</h3>
+        <div id="adminListSoal"></div>
+    </div>
+
+    <!-- DASHBOARD SISWA -->
+    <div class="card dashboard" id="siswaDashboard">
+        <div class="header-bar">
+            <div>
+                <h2 style="text-align:left; margin:0; font-size:20px;">Ujian Kimia: Elektrolit & Non-Elektrolit</h2>
+                <span class="badge" id="namaSiswaBadge">Peserta</span>
+            </div>
+            <button class="btn-danger" onclick="logout()">Keluar</button>
+        </div>
+
+        <!-- HALAMAN PETUNJUK PENGERJAAN (MUNCUL SEBELUM MULAI) -->
+        <div class="instruction-card" id="instructionArea">
+            <h3>📋 Petunjuk & Tata Cara Pengerjaan Ujian</h3>
+            <p style="color:#475569; font-size:14px; margin-bottom:18px;">
+                Bacalah petunjuk di bawah ini dengan saksama sebelum memulai ujian agar Anda dapat mengerjakan dengan lancar:
+            </p>
+
+            <div class="info-grid">
+                <div class="info-pill">
+                    <strong id="infoJumlahSoal">20 Soal</strong>
+                    <span>Pilihan Ganda</span>
+                </div>
+                <div class="info-pill">
+                    <strong>A – E</strong>
+                    <span>5 Opsi Jawaban</span>
+                </div>
+                <div class="info-pill">
+                    <strong>Otomatis</strong>
+                    <span>Nilai Langsung Keluar</span>
+                </div>
+            </div>
+
+            <ol class="instruction-list">
+                <li>Pilih <strong>satu jawaban yang paling tepat</strong> dengan cara mengklik langsung pada kotak pilihan <strong>A, B, C, D, atau E</strong>.</li>
+                <li>Gunakan tombol <strong>⬅️ Sebelumnya</strong> dan <strong>Selanjutnya ➡️</strong> untuk berpindah antarsoal.</li>
+                <li>Anda juga dapat langsung melompat ke nomor soal mana saja melalui panel <strong>Navigasi Nomor Soal</strong> di sebelah kanan.</li>
+                <li>Perhatikan arti warna pada nomor soal: <strong>Biru</strong> = soal sedang dibuka, <strong>Hijau</strong> = sudah dijawab, dan <strong>Putih</strong> = belum dijawab.</li>
+                <li>Jawaban dapat diubah kembali selama Anda belum mengklik tombol selesai.</li>
+                <li>Setelah seluruh soal selesai dijawab (progress 100%), klik tombol <strong>✅ Selesai & Nilai</strong> pada nomor soal terakhir untuk melihat skor akhir Anda.</li>
+            </ol>
+
+            <div style="text-align:center;">
+                <button type="button" class="btn-success" onclick="mulaiUjian()">🚀 Saya Paham, Mulai Mengerjakan Soal</button>
+            </div>
+        </div>
+
+        <!-- AREA LEMBAR UJIAN -->
+        <div id="examArea" style="display:none;">
+            <div class="hint-banner">
+                💡 <strong>Petunjuk:</strong> Klik salah satu kotak pilihan <strong>A–E</strong> untuk menjawab. Nomor berwarna <strong>hijau</strong> berarti sudah terjawab. Pastikan semua nomor berwarna hijau sebelum menekan <strong>Selesai & Nilai</strong>.
+            </div>
+
+            <div class="progress-wrapper">
+                <div class="progress-info">
+                    <span id="progressText">Terjawab: 0 dari 20 soal</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="exam-grid">
+                <!-- Area Soal Aktif -->
+                <div class="question-card">
+                    <span class="q-number-badge" id="qNumberBadge">Soal 1 dari 20</span>
+                    <div class="q-text" id="qText">Memuat soal...</div>
+                    <div id="qOptions"></div>
+
+                    <div class="nav-buttons">
+                        <button type="button" class="btn-secondary" id="btnPrev" onclick="gantiSoal(indexSoalAktif - 1)">⬅️ Sebelumnya</button>
+                        <button type="button" class="btn-primary" style="width:auto; padding:11px 22px;" id="btnNext" onclick="gantiSoal(indexSoalAktif + 1)">Selanjutnya ➡️</button>
+                        <button type="button" class="btn-success" id="btnFinish" style="display:none; padding:11px 20px; font-size:14px;" onclick="selesaiUjian()">✅ Selesai & Nilai</button>
+                    </div>
+                </div>
+
+                <!-- Sidebar Navigasi Nomor Soal -->
+                <div class="sidebar-nav">
+                    <h4>Navigasi Nomor Soal</h4>
+                    <div class="nomor-grid" id="nomorGrid"></div>
+                    <div class="legend">
+                        <span><i class="dot" style="background:#2563eb;"></i> Sedang dibuka</span>
+                        <span><i class="dot" style="background:#10b981;"></i> Sudah dijawab</span>
+                        <span><i class="dot" style="background:#fff; border:1px solid #cbd5e1;"></i> Belum dijawab</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hasil Skor Akhir -->
+        <div class="skor-box" id="skorBox"></div>
+    </div>
+
+    <script>
+        let currentRole = 'admin';
+        let namaSiswaAktif = '';
+        let indexSoalAktif = 0;
+        let jawabanSiswa = {};
+
+        // 20 Soal HOTS/Menantang Pilihan A-E: Larutan Elektrolit & Non-Elektrolit
+        const soalBawaan = [
+            {
+                pertanyaan: 'Perhatikan hasil uji daya hantar listrik 5 larutan berikut:\n• Larutan P: lampu padam, tidak ada gelembung\n• Larutan Q: lampu terang, banyak gelembung\n• Larutan R: lampu padam, sedikit gelembung\n• Larutan S: lampu redup, sedikit gelembung\n• Larutan T: lampu terang, banyak gelembung\n\nBerdasarkan data tersebut, pasangan larutan yang merupakan elektrolit lemah adalah...',
+                opsiA: 'P dan Q',
+                opsiB: 'Q dan T',
+                opsiC: 'R dan S',
+                opsiD: 'P dan R',
+                opsiE: 'S dan T',
+                kunci: 'C'
+            },
+            {
+                pertanyaan: 'Di antara zat berikut ini, manakah yang dalam keadaan lelehan (cairan murni tanpa air) dapat menghantarkan arus listrik karena ion-ionnya bergerak bebas?',
+                opsiA: 'HCl',
+                opsiB: 'NaCl',
+                opsiC: 'CH3COOH',
+                opsiD: 'C6H12O6',
+                opsiE: 'NH3',
+                kunci: 'B'
+            },
+            {
+                pertanyaan: 'Sebanyak 0,5 mol asam organik lemah HX dilarutkan dalam 1 liter air. Jika pada keadaan setimbang ternyata hanya terdapat 0,02 mol ion H+ yang terbentuk, maka derajat ionisasi (α) larutan HX tersebut adalah...',
+                opsiA: '0,01',
+                opsiB: '0,02',
+                opsiC: '0,04',
+                opsiD: '0,20',
+                opsiE: '0,40',
+                kunci: 'C'
+            },
+            {
+                pertanyaan: 'Suatu larutan elektrolit biner (AB) memiliki konsentrasi yang sama dengan larutan elektrolit terner (A2B). Jika keduanya terionisasi sempurna (α = 1), perbandingan daya hantar listrik antara larutan AB dan A2B secara teoretis adalah...',
+                opsiA: '1 : 2',
+                opsiB: '2 : 3',
+                opsiC: '3 : 2',
+                opsiD: '1 : 3',
+                opsiE: '2 : 1',
+                kunci: 'B'
+            },
+            {
+                pertanyaan: 'Pernyataan yang paling tepat mengenai perbedaan sifat daya hantar listrik antara senyawa ionik (seperti KBr) dan senyawa kovalen polar (seperti HBr) adalah...',
+                opsiA: 'KBr padat dan HBr cair sama-sama menghantarkan listrik',
+                opsiB: 'KBr hanya menghantarkan listrik dalam wujud larutan, sedangkan HBr dalam wujud lelehan',
+                opsiC: 'KBr menghantarkan listrik dalam wujud lelehan dan larutan, sedangkan HBr hanya dalam wujud larutan air',
+                opsiD: 'KBr dan HBr tidak dapat menghantarkan listrik dalam wujud larutan',
+                opsiE: 'KBr bersifat elektrolit lemah, sedangkan HBr bersifat non-elektrolit',
+                kunci: 'C'
+            },
+            {
+                pertanyaan: 'Di antara reaksi ionisasi berikut, manakah yang menunjukkan peristiwa ionisasi elektrolit kuat dengan jumlah mol ion terbanyak per 1 mol zat terlarut?',
+                opsiA: 'NaCl → Na+ + Cl-',
+                opsiB: 'CaCl2 → Ca2+ + 2Cl-',
+                opsiC: 'Al2(SO4)3 → 2Al3+ + 3SO4^2-',
+                opsiD: 'H2SO4 → 2H+ + SO4^2-',
+                opsiE: 'Ba(OH)2 → Ba2+ + 2OH-',
+                kunci: 'C'
+            },
+            {
+                pertanyaan: 'Pada pengujian larutan NH4OH 0,1 M menggunakan alat uji elektrolit, lampu tidak menyala tetapi pada elektroda masih muncul sedikit gelembung gas. Penjelasan ilmiah yang paling tepat untuk fenomena tersebut adalah...',
+                opsiA: 'NH4OH mengalami penguapan saat dialiri listrik',
+                opsiB: 'NH4OH merupakan non-elektrolit yang mengandung gas terlarut',
+                opsiC: 'Jumlah ion yang dihasilkan sedikit sehingga arus listrik tidak cukup kuat untuk menyalakan lampu',
+                opsiD: 'NH4OH adalah senyawa kovalen nonpolar yang terurai menjadi molekul netral',
+                opsiE: 'Elektroda mengalami oksidasi sehingga menghambat aliran elektron',
+                kunci: 'C'
+            },
+            {
+                pertanyaan: 'Berikut ini pasangan senyawa yang keduanya merupakan senyawa kovalen polar dan tergolong elektrolit lemah saat dilarutkan dalam air adalah...',
+                opsiA: 'HCl dan HNO3',
+                opsiB: 'NaOH dan KOH',
+                opsiC: 'CH3COOH dan HF',
+                opsiD: 'C2H5OH dan CO(NH2)2',
+                opsiE: 'Na2SO4 dan KCl',
+                kunci: 'C'
+            },
+            {
+                pertanyaan: 'Mengapa kristal garam dapur (NaCl) tidak dapat menghantarkan arus listrik, padahal tersusun dari ion Na+ dan Cl-?',
+                opsiA: 'Ion Na+ dan Cl- berukuran terlalu besar untuk membawa muatan',
+                opsiB: 'Dalam fasa padat, ion-ionnya terikat kuat dalam kisi kristal sehingga tidak dapat bergerak bebas',
+                opsiC: 'Muatan ion Na+ dan Cl- saling meniadakan sehingga tidak memiliki gaya elektrostatik',
+                opsiD: 'Garam dapur padat mengandung ikatan kovalen murni',
+                opsiE: 'Air diperlukan untuk memicu reaksi redoks pada garam dapur',
+                kunci: 'B'
+            },
+            {
+                pertanyaan: 'Perhatikan kelompok senyawa berikut:\n1) H2SO4\n2) C12H22O11\n3) CH3COOH\n4) Ca(OH)2\n5) C2H5OH\n\nKelompok senyawa yang jika dilarutkan dalam air akan menghasilkan derajat ionisasi α = 1 adalah...',
+                opsiA: '1 dan 3',
+                opsiB: '1 dan 4',
+                opsiC: '2 dan 5',
+                opsiD: '3 dan 4',
+                opsiE: '2 dan 3',
+                kunci: 'B'
+            },
+            {
+                pertanyaan: 'Jika 0,1 mol larutan elektrolit kuat MgCl2 dan 0,1 mol larutan non-elektrolit glukosa (C6H12O6) masing-masing dilarutkan dalam 1 L air, perbandingan jumlah total partikel (ion + molekul) yang ada di dalam larutan MgCl2 terhadap glukosa adalah...',
+                opsiA: '1 : 1',
+                opsiB: '2 : 1',
+                opsiC: '3 : 1',
+                opsiD: '1 : 2',
+                opsiE: '1 : 3',
+                kunci: 'C'
+            },
+            {
+                pertanyaan: 'Asam sianida (HCN) merupakan zat beracun yang bersifat elektrolit lemah. Jika suatu larutan HCN memiliki nilai derajat ionisasi α = 0,05, maka persentase molekul HCN yang masih dalam bentuk molekul netral (tidak terionisasi) adalah...',
+                opsiA: '5%',
+                opsiB: '15%',
+                opsiC: '50%',
+                opsiD: '95%',
+                opsiE: '99,5%',
+                kunci: 'D'
+            },
+            {
+                pertanyaan: 'Saat banjir terjadi, petugas PLN segera memutus aliran listrik di area yang tergenang air. Alasan kimia yang paling tepat terkait tindakan ini adalah...',
+                opsiA: 'Air murni adalah konduktor listrik terbaik di alam',
+                opsiB: 'Air banjir melarutkan berbagai garam mineral sehingga membentuk larutan elektrolit yang dapat menghantarkan arus listrik',
+                opsiC: 'Oksigen yang terlarut dalam air banjir terionisasi menjadi ion H+ dan OH-',
+                opsiD: 'Air banjir bereaksi dengan kabel listrik menghasilkan gas hidrogen',
+                opsiE: 'Air banjir bersifat nonpolar sehingga mempercepat aliran elektron',
+                kunci: 'B'
+            },
+            {
+                pertanyaan: 'Di antara pilihan berikut, larutan yang akan memberikan nyala lampu paling terang dan gelembung gas paling banyak pada konsentrasi yang sama (0,1 M) adalah...',
+                opsiA: 'CH3COOH',
+                opsiB: 'NH4OH',
+                opsiC: 'H2CO3',
+                opsiD: 'NaCl',
+                opsiE: 'AlCl3',
+                kunci: 'E'
+            },
+            {
+                pertanyaan: 'Suatu zat X dalam keadaan padat tidak menghantarkan listrik, dalam keadaan cair (lelehan) tidak menghantarkan listrik, tetapi dalam larutan air dapat menghantarkan listrik dengan baik. Berdasarkan sifat tersebut, kemungkinan besar zat X adalah...',
+                opsiA: 'NaCl (senyawa ion)',
+                opsiB: 'HCl (senyawa kovalen polar)',
+                opsiC: 'Cu (logam)',
+                opsiD: 'CO(NH2)2 (senyawa kovalen nonpolar)',
+                opsiE: 'MgO (senyawa ion)',
+                kunci: 'B'
+            },
+            {
+                pertanyaan: 'Reaksi yang terjadi pada saat amonia (NH3) dilarutkan ke dalam air sehingga bersifat elektrolit lemah adalah...',
+                opsiA: 'NH3 + H2O ⇌ NH4+ + OH-',
+                opsiB: 'NH3 + H2O → NH4+ + OH-',
+                opsiC: 'NH3 → N^3- + 3H+',
+                opsiD: 'NH3 + H2O → NH2- + H3O+',
+                opsiE: '2NH3 → N2 + 3H2',
+                kunci: 'A'
+            },
+            {
+                pertanyaan: 'Pasangan senyawa berikut yang keduanya tidak menghasilkan gelembung gas maupun nyala lampu saat diuji daya hantar listriknya adalah...',
+                opsiA: 'Urea dan asam asetat',
+                opsiB: 'Etanol dan glukosa',
+                opsiC: 'Garam dapur dan sukrosa',
+                opsiD: 'Amonia dan metanol',
+                opsiE: 'Asam sulfat dan urea',
+                kunci: 'B'
+            },
+            {
+                pertanyaan: 'Air laut memiliki daya hantar listrik yang jauh lebih besar dibandingkan air tawar (air sumur) karena...',
+                opsiA: 'Air laut memiliki suhu rata-rata yang lebih tinggi',
+                opsiB: 'Air laut mengandung ion-ion terlarut seperti Na+ dan Cl- dengan konsentrasi yang jauh lebih tinggi',
+                opsiC: 'Molekul air pada air laut lebih mudah terurai menjadi H2 dan O2',
+                opsiD: 'Air laut memiliki pH yang sangat rendah (sangat asam)',
+                opsiE: 'Air laut bersifat lebih kental dibandingkan air tawar',
+                kunci: 'B'
+            },
+            {
+                pertanyaan: 'Seorang siswa menguji larutan H2SO4 0,1 M dan larutan CH3COOH 0,1 M. Hasil pengujian menunjukkan lampu pada H2SO4 menyala terang, sedangkan pada CH3COOH hanya redup. Faktor utama yang menyebabkan perbedaan tersebut adalah...',
+                opsiA: 'Massa molekul relatif (Mr) H2SO4 lebih besar dari CH3COOH',
+                opsiB: 'H2SO4 adalah senyawa ion, sedangkan CH3COOH adalah senyawa kovalen',
+                opsiC: 'H2SO4 terionisasi sempurna sehingga konsentrasi ion totalnya jauh lebih besar',
+                opsiD: 'CH3COOH memiliki titik didih yang lebih tinggi daripada H2SO4',
+                opsiE: 'H2SO4 dapat menghantarkan listrik melalui aliran elektron bebas',
+                kunci: 'C'
+            },
+            {
+                pertanyaan: 'Dari pernyataan-pernyataan berikut mengenai larutan elektrolit dan non-elektrolit:\n(1) Semua senyawa ion larut dalam air menghasilkan elektrolit kuat.\n(2) Semua senyawa kovalen bersifat non-elektrolit.\n(3) Elektrolit lemah memiliki derajat ionisasi antara 0 dan 1.\n(4) Semakin banyak ion dalam larutan, semakin besar daya hantar listriknya.\n\nPernyataan yang benar adalah...',
+                opsiA: '(1), (2), dan (3)',
+                opsiB: '(1), (3), dan (4)',
+                opsiC: '(2) dan (4)',
+                opsiD: '(1) dan (2)',
+                opsiE: 'Semua pernyataan benar',
+                kunci: 'B'
+            }
+        ];
+
+        let bankSoal = JSON.parse(localStorage.getItem('bankSoalCBT_v3')) || soalBawaan;
+        const akunAdmin = { user: 'admin', pass: 'admin123' };
+
+        function pilihRole(role) {
+            currentRole = role;
+            document.getElementById('tabAdmin').classList.toggle('active', role === 'admin');
+            document.getElementById('tabSiswa').classList.toggle('active', role === 'siswa');
+            document.getElementById('errorMsg').style.display = 'none';
+
+            const groupPass = document.getElementById('groupPassword');
+            const inputPass = document.getElementById('password');
+            const labelUser = document.getElementById('labelUser');
+            const inputUser = document.getElementById('username');
+
+            if (role === 'admin') {
+                labelUser.textContent = 'Username Admin';
+                inputUser.placeholder = 'Masukkan username admin';
+                groupPass.style.display = 'block';
+                inputPass.required = true;
+            } else {
+                labelUser.textContent = 'Nama Lengkap / NIM';
+                inputUser.placeholder = 'Masukkan nama Anda';
+                groupPass.style.display = 'none';
+                inputPass.required = false;
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+
+            if (currentRole === 'admin') {
+                if (user === akunAdmin.user && pass === akunAdmin.pass) {
+                    document.getElementById('loginCard').style.display = 'none';
+                    document.getElementById('adminDashboard').style.display = 'block';
+                    renderAdminSoal();
+                } else {
+                    document.getElementById('errorMsg').style.display = 'block';
+                }
+            } else {
+                namaSiswaAktif = user;
+                indexSoalAktif = 0;
+                jawabanSiswa = {};
+                document.getElementById('namaSiswaBadge').textContent = 'Peserta: ' + namaSiswaAktif;
+                document.getElementById('infoJumlahSoal').textContent = bankSoal.length + ' Soal';
+                document.getElementById('loginCard').style.display = 'none';
+                document.getElementById('skorBox').style.display = 'none';
+                document.getElementById('examArea').style.display = 'none';
+                document.getElementById('instructionArea').style.display = 'block';
+                document.getElementById('siswaDashboard').style.display = 'block';
+            }
+        }
+
+        function mulaiUjian() {
+            document.getElementById('instructionArea').style.display = 'none';
+            document.getElementById('examArea').style.display = 'block';
+            tampilkanSoalAktif();
+        }
+
+        function tambahSoal(e) {
+            e.preventDefault();
+            const soalBaru = {
+                pertanyaan: document.getElementById('pertanyaan').value,
+                opsiA: document.getElementById('opsiA').value,
+                opsiB: document.getElementById('opsiB').value,
+                opsiC: document.getElementById('opsiC').value,
+                opsiD: document.getElementById('opsiD').value,
+                opsiE: document.getElementById('opsiE').value,
+                kunci: document.getElementById('kunci').value
+            };
+            bankSoal.push(soalBaru);
+            localStorage.setItem('bankSoalCBT_v3', JSON.stringify(bankSoal));
+            e.target.reset();
+            renderAdminSoal();
+        }
+
+        function hapusSoal(index) {
+            bankSoal.splice(index, 1);
+            localStorage.setItem('bankSoalCBT_v3', JSON.stringify(bankSoal));
+            renderAdminSoal();
+        }
+
+        function renderAdminSoal() {
+            const adminList = document.getElementById('adminListSoal');
+            document.getElementById('adminTotalSoal').textContent = bankSoal.length;
+
+            if (bankSoal.length === 0) {
+                adminList.innerHTML = '<p style="font-size:13px; color:#64748b;">Belum ada soal yang dibuat.</p>';
+                return;
+            }
+
+            adminList.innerHTML = bankSoal.map((s, i) => `
+                <div class="soal-item">
+                    <p style="white-space:pre-line;"><strong>${i + 1}. ${s.pertanyaan}</strong></p>
+                    <div class="admin-opsi-list">
+                        A. ${s.opsiA}<br>
+                        B. ${s.opsiB}<br>
+                        C. ${s.opsiC}<br>
+                        D. ${s.opsiD}<br>
+                        E. ${s.opsiE}<br>
+                        <strong style="color:#16a34a;">Kunci Jawaban: ${s.kunci}</strong>
+                    </div>
+                    <button class="btn-danger" onclick="hapusSoal(${i})">Hapus Soal</button>
+                </div>
+            `).join('');
+        }
+
+        function tampilkanSoalAktif() {
+            if (bankSoal.length === 0) {
+                document.getElementById('examArea').innerHTML = '<p style="text-align:center; color:#64748b; padding:20px;">Belum ada soal ujian dari Admin.</p>';
+                return;
+            }
+
+            const s = bankSoal[indexSoalAktif];
+            document.getElementById('qNumberBadge').textContent = `Soal ${indexSoalAktif + 1} dari ${bankSoal.length}`;
+            document.getElementById('qText').textContent = s.pertanyaan;
+
+            const pilihan = jawabanSiswa[indexSoalAktif] || '';
+            const opsiData = [
+                { huruf: 'A', teks: s.opsiA },
+                { huruf: 'B', teks: s.opsiB },
+                { huruf: 'C', teks: s.opsiC },
+                { huruf: 'D', teks: s.opsiD },
+                { huruf: 'E', teks: s.opsiE }
+            ];
+
+            document.getElementById('qOptions').innerHTML = opsiData.map(o => `
+                <div class="opsi-card ${pilihan === o.huruf ? 'selected' : ''}" onclick="pilihJawaban('${o.huruf}')">
+                    <div class="opsi-huruf">${o.huruf}</div>
+                    <div>${o.teks}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('btnPrev').disabled = (indexSoalAktif === 0);
+            const isLast = (indexSoalAktif === bankSoal.length - 1);
+            document.getElementById('btnNext').style.display = isLast ? 'none' : 'inline-block';
+            document.getElementById('btnFinish').style.display = isLast ? 'inline-block' : 'none';
+
+            renderNavigasiNomor();
+            updateProgress();
+        }
+
+        function pilihJawaban(huruf) {
+            jawabanSiswa[indexSoalAktif] = huruf;
+            tampilkanSoalAktif();
+        }
+
+        function gantiSoal(idxBaru) {
+            if (idxBaru >= 0 && idxBaru < bankSoal.length) {
+                indexSoalAktif = idxBaru;
+                tampilkanSoalAktif();
+            }
+        }
+
+        function renderNavigasiNomor() {
+            document.getElementById('nomorGrid').innerHTML = bankSoal.map((_, i) => {
+                let cls = 'num-btn';
+                if (i === indexSoalAktif) cls += ' active';
+                else if (jawabanSiswa[i]) cls += ' answered';
+                return `<button type="button" class="${cls}" onclick="gantiSoal(${i})">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function updateProgress() {
+            const terjawab = Object.keys(jawabanSiswa).length;
+            const total = bankSoal.length;
+            const persen = total > 0 ? Math.round((terjawab / total) * 100) : 0;
+            document.getElementById('progressText').textContent = `Terjawab: ${terjawab} dari ${total} soal`;
+            document.getElementById('progressPercent').textContent = `${persen}%`;
+            document.getElementById('progressFill').style.width = `${persen}%`;
+        }
+
+        function selesaiUjian() {
+            let benar = 0;
+            bankSoal.forEach((s, i) => {
+                if (jawabanSiswa[i] === s.kunci) benar++;
+            });
+
+            const nilai = Math.round((benar / bankSoal.length) * 100);
+            document.getElementById('examArea').style.display = 'none';
+            const skorBox = document.getElementById('skorBox');
+            skorBox.style.display = 'block';
+            skorBox.innerHTML = `
+                <h2 style="color:#065f46; font-size:24px;">🎉 Ujian Selesai!</h2>
+                <p style="margin-top:6px; font-size:15px;">Terima kasih telah mengerjakan, <strong>${namaSiswaAktif}</strong></p>
+                <div class="nilai-circle">${nilai}</div>
+                <p style="font-size:16px; margin-bottom:20px;">
+                    Jawaban Benar: <strong>${benar}</strong> dari <strong>${bankSoal.length}</strong> soal
+                </p>
+                <button type="button" class="btn-secondary" onclick="logout()">Kembali ke Halaman Login</button>
+            `;
+        }
+
+        function logout() {
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('siswaDashboard').style.display = 'none';
+            document.getElementById('loginCard').style.display = 'block';
+            document.getElementById('loginForm').reset();
+            document.getElementById('skorBox').style.display = 'none';
+            document.getElementById('instructionArea').style.display = 'none';
+            document.getElementById('examArea').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
